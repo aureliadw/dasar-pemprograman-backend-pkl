@@ -10,6 +10,7 @@ $__propNames = \Illuminate\View\ComponentAttributeBag::extractPropNames(([
   'oldPrice' => '',
   'price' => '',
   'description' => '',
+  'link' => ''
 ]));
 
 foreach ($attributes->all() as $__key => $__value) {
@@ -33,6 +34,7 @@ foreach (array_filter(([
   'oldPrice' => '',
   'price' => '',
   'description' => '',
+  'link' => ''
 ]), 'is_string', ARRAY_FILTER_USE_KEY) as $__key => $__value) {
     $$__key = $$__key ?? $__value;
 }
@@ -45,10 +47,16 @@ foreach ($attributes->all() as $__key => $__value) {
 
 unset($__defined_vars); ?>
 
-<div class="bg-white rounded-2xl shadow-md overflow-hidden max-w-xs">
+<div <?php echo e($attributes->merge(['class' => 'bg-white rounded-2xl shadow-md overflow-hidden max-w-xs transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer'])); ?>>
   
-  <div class="relative">
-    <img src="<?php echo e($image); ?>" alt="<?php echo e($title); ?>" class="w-full h-40 object-cover">
+  <div class="relative overflow-hidden">
+    <?php if($link): ?>
+      <a href="<?php echo e($link); ?>">
+        <img src="<?php echo e($image); ?>" alt="<?php echo e($title); ?>" class="w-full h-40 object-cover transition-transform duration-500 hover:scale-110">
+      </a>
+    <?php else: ?>
+      <img src="<?php echo e($image); ?>" alt="<?php echo e($title); ?>" class="w-full h-40 object-cover transition-transform duration-500 hover:scale-110">
+    <?php endif; ?>
 
     
     <?php if(!empty($badges)): ?>
@@ -65,9 +73,17 @@ unset($__defined_vars); ?>
 
   
   <div class="p-4">
-    
     <div class="flex items-center justify-between mb-1">
-      <h3 class="font-semibold text-gray-800"><?php echo e($title); ?></h3>
+      <?php if($link): ?>
+        <a href="<?php echo e($link); ?>" class="font-semibold text-gray-800 hover:text-[#C1442E] transition">
+          <?php echo e($title); ?>
+
+        </a>
+      <?php else: ?>
+        <h3 class="font-semibold text-gray-800"><?php echo e($title); ?></h3>
+      <?php endif; ?>
+
+      
       <?php if($rating): ?>
         <div class="flex items-center text-yellow-500 text-sm">
           <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
@@ -91,10 +107,10 @@ unset($__defined_vars); ?>
     
     <div class="mb-2">
       <?php if($oldPrice): ?>
-        <span class="text-sm text-gray-500 line-through mr-2">Rp <?php echo e($oldPrice); ?></span>
+        <span class="text-sm text-gray-500 line-through mr-2">Rp <?php echo e(number_format($oldPrice, 0, ',', '.')); ?></span>
       <?php endif; ?>
       <?php if($price): ?>
-        <span class="text-red-600 font-bold">Rp <?php echo e($price); ?></span>
+        <span class="text-red-600 font-bold">Rp <?php echo e(number_format($price, 0, ',', '.')); ?></span>
       <?php endif; ?>
     </div>
 
@@ -124,5 +140,4 @@ unset($__defined_vars); ?>
       </button>
     </div>
   </div>
-</div>
-<?php /**PATH D:\laragon\www\project-pkl\wp-content\themes\riset-wordpress-sage\resources\views/components/card.blade.php ENDPATH**/ ?>
+</div><?php /**PATH D:\laragon\www\project-pkl\wp-content\themes\riset-wordpress-sage\resources\views/components/card.blade.php ENDPATH**/ ?>

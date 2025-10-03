@@ -7,6 +7,8 @@
   <?php (do_action('get_header')); ?>
   <?php (wp_head()); ?>
   <?php echo app('Illuminate\Foundation\Vite')(['resources/css/app.css', 'resources/js/app.js']); ?>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <link href="https://www.fontshare.com/fonts/plus-jakarta-sans" rel="stylesheet">
 </head>
 
@@ -33,7 +35,8 @@
 
     </a>
 
-
+    
+    <?php echo $__env->make('sections.header', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
     <main id="main" class="bg-primary mx-auto w-full max-w-screen-xl px-4 md:py-12">
       <?php echo $__env->yieldContent('content'); ?>
@@ -43,6 +46,8 @@
   <?php (do_action('get_footer')); ?>
   <?php (wp_footer()); ?>
   <?php echo $__env->yieldPushContent('scripts'); ?>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 </body>
 
 </html><?php /**PATH D:\laragon\www\project-pkl\wp-content\themes\riset-wordpress-sage\resources\views/layouts/app.blade.php ENDPATH**/ ?>
